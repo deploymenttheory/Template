@@ -18,18 +18,9 @@ issues:
   # Don’t dedupe by line; every instance matters.
   uniq-by-line: false
 
-  # Only fail on new issues introduced by new PR's.
-  new: true
-
-  # Define the “base” for “new” issues as the merge-base against main.
-  new-from-merge-base: main
-
-  # Also catch anything in new or modified files, even outside the diff hunk.
-  whole-files: true
-
-  # Automatically apply any fixable issues (like gofmt/goimports).
-  fix: true
-
+  # Report problems, never rewrite code. Use "scripts/dev.py fmt" to format.
+  # CI limits reports to issues a PR adds, with --new-from-merge-base.
+  fix: false
 
 linters:
   default: none
@@ -65,18 +56,10 @@ linters:
     - musttag        # enforce field tags in (un)marshaled structs
     - tagliatelle    # checks struct tags (important for JSON/XML APIs)
 
-  # 3) Per-linter configuration
-  settings:
-    nakedret:
-      max-func-lines: 40
-
-  # 4) Issue-filtering (not disabling analysis, just silencing reports)
+  # Filter reports without turning the analysis off
   exclusions:
     # skip generated files strictly matching Go’s “Code generated … DO NOT EDIT.”
     generated: strict
-
-    # warn if any of these exclusions never match
-    warn-unused: true
 
     # apply standard “false positive” presets
     presets:
@@ -85,49 +68,15 @@ linters:
       - common-false-positives
       - legacy
 
-    # fine-grained rules to drop issues by path, linter, text, or source
     rules:
       # in test files, silence these noisy checks
       - path: _test\.go
         linters:
-          - gocyclo
+          - err113
           - errcheck
-          - dupl
+          - gocyclo
           - gosec
-
-      # only run “forbidigo” on tests (silence everywhere else)
-      - path-except: _test\.go
-        linters:
-          - forbidigo
-
-      # silence known gosec warning in this vendored code
-      - path: internal/hmac/
-        text: "weak cryptographic primitive"
-        linters:
-          - gosec
-
-      # drop staticcheck’s SA9003 messages
-      - linters:
-          - staticcheck
-        text: "SA9003:"
-
-      # exclude “lll” warnings on go:generate lines
-      - linters:
-          - lll
-        source: "^//go:generate "
-
-    # exclude entire files from reporting (still analyzed)
-    paths:
-      - ".*\\.gen\\.go$"          # Generated Go files
-      - ".*_test\\.go$"           # Test files (already handled with more specific rules)
-      - "examples/.*"             # Example code for documentation
-      - "tools/.*"                # Build/helper tools
-      - "scripts/.*"              # Scripts for development
-      - "docs/.*\\.go$"           # Documentation generators
-
-    # Never exclude these critical paths, even if they match patterns above
-    paths-except:
-      - "internal/.*\\.go$"       # Core provider logic
+          - wrapcheck
 
 formatters:
   # Only run the formatters you actually want to auto‐fix in CI
@@ -146,13 +95,8 @@ formatters:
         - Default
         - Prefix(github.com/deploymenttheory)
 
-  # Exclude generated or special‐case files from formatting checks
   exclusions:
-    warn-unused: true   # error if any of the below rules never match
     generated: strict   # only skip files with exact “// Code generated … DO NOT EDIT.”
-    paths:
-      - ".*\\.gen\\.go$"       # ignore any *.gen.go files
-      - "internal/tools/.*"    # ignore codegen tools dir
 
 output:
   formats:
@@ -167,9 +111,9 @@ output:
       # Keep ANSI colors enabled for readability in the Actions console
       colors: true
 
-    # 2) SARIF format for GitHub Code Scanning integration
+    # 2) SARIF format, for editors and code scanning tools
     sarif:
-      path: golangci-lint-report.sarif
+      path: cover/golangci-lint.sarif
 
   # Use relative paths (from the module root) in output
   path-mode: ""

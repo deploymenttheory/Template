@@ -40,18 +40,18 @@ The blockquote element represents content that is quoted from another source, op
 
 ## Tables
 
-   Name | Age
---------|------
-    Bob | 27
-  Alice | 23
+| Name | Age |
+| --- | --- |
+| Bob | 27 |
+| Alice | 23 |
 
 ### Inline Markdown within tables
 
 <div style="overflow-x: auto">
 
-| Inline&nbsp;&nbsp;&nbsp;     | Markdown&nbsp;&nbsp;&nbsp;  | In&nbsp;&nbsp;&nbsp;                | Table      |
-| ---------- | --------- | ----------------- | ---------- |
-| *italics*  | **bold**  | ~~strikethrough~~&nbsp;&nbsp;&nbsp; | `code`     |
+| Inline | Markdown | In | Table |
+| --- | --- | --- | --- |
+| *italics* | **bold** | ~~strikethrough~~ | `code` |
 
 </div>
 

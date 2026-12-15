@@ -1,75 +1,61 @@
 # Template
 
-This repository serves as a **Default Template Repository** according official [GitHub Contributing Guidelines][ProjectSetup] for healthy contributions. It brings you clean default Templates for several areas:
+Describe this project in a sentence or two.
 
-- [Azure DevOps Pull Requests](.azuredevops/PULL_REQUEST_TEMPLATE.md) ([`.azuredevops\PULL_REQUEST_TEMPLATE.md`](`.azuredevops\PULL_REQUEST_TEMPLATE.md`))
-- [Azure Pipelines](.pipelines/pipeline.yml) ([`.pipelines/pipeline.yml`](`.pipelines/pipeline.yml`))
-- [GitHub Workflows](.github/workflows/)
-  - [Super Linter](.github/workflows/linter.yml) ([`.github/workflows/linter.yml`](`.github/workflows/linter.yml`))
-  - [Sample Workflows](.github/workflows/workflow.yml) ([`.github/workflows/workflow.yml`](`.github/workflows/workflow.yml`))
-- [GitHub Pull Requests](.github/PULL_REQUEST_TEMPLATE.md) ([`.github/PULL_REQUEST_TEMPLATE.md`](`.github/PULL_REQUEST_TEMPLATE.md`))
-- [GitHub Issues](.github/ISSUE_TEMPLATE/)
-  - [Feature Requests](.github/ISSUE_TEMPLATE/FEATURE_REQUEST.md) ([`.github/ISSUE_TEMPLATE/FEATURE_REQUEST.md`](`.github/ISSUE_TEMPLATE/FEATURE_REQUEST.md`))
-  - [Bug Reports](.github/ISSUE_TEMPLATE/BUG_REPORT.md) ([`.github/ISSUE_TEMPLATE/BUG_REPORT.md`](`.github/ISSUE_TEMPLATE/BUG_REPORT.md`))
-- [Codeowners](.github/CODEOWNERS) ([`.github/CODEOWNERS`](`.github/CODEOWNERS`)) _adjust usernames once cloned_
-- [Wiki and Documentation](docs/) ([`docs/`](`docs/`))
-- [gitignore](.gitignore) ([`.gitignore`](.gitignore))
-- [gitattributes](.gitattributes) ([`.gitattributes`](.gitattributes))
-- [Changelog](CHANGELOG.md) ([`CHANGELOG.md`](`CHANGELOG.md`))
-- [Code of Conduct](CODE_OF_CONDUCT.md) ([`CODE_OF_CONDUCT.md`](`CODE_OF_CONDUCT.md`))
-- [Contribution](CONTRIBUTING.md) ([`CONTRIBUTING.md`](`CONTRIBUTING.md`))
-- [License](LICENSE) ([`LICENSE`](`LICENSE`)) _adjust projectname once cloned_
-- [Readme](README.md) ([`README.md`](`README.md`))
-- [Security](SECURITY.md) ([`SECURITY.md`](`SECURITY.md`))
+<!-- template:start -->
+> [!NOTE]
+> This is the starting point for new Deployment Theory repositories written in Go, with supporting scripts in Python. `bootstrap.py` removes this section.
 
+## Create a repository
 
-## Status
+1. [Generate a repository](https://github.com/deploymenttheory/Template/generate) and clone it.
+2. Create a branch, then preview the setup:
 
-[![Super Linter](<https://github.com/segraef/Template/actions/workflows/linter.yml/badge.svg>)](<https://github.com/segraef/Template/actions/workflows/linter.yml>)
+   ```bash
+   git switch -c chore/set-up-repository
+   python3 scripts/bootstrap.py --kind library --package mypackage
+   ```
 
-[![Sample Workflow](<https://github.com/segraef/Template/actions/workflows/workflow.yml/badge.svg>)](<https://github.com/segraef/Template/actions/workflows/workflow.yml>)
+3. If the preview looks right, run it again with `--apply`. This edits the files and changes the GitHub settings.
+4. Run `make tools check`, commit, and open a pull request titled `chore: set up repository`.
 
-## Creating a repository from a template
+Use `--kind cli` for a program. It keeps `cmd/` and the GoReleaser configuration, so every release gets binaries. Use `--kind library` for a module that other code imports.
 
-You can [generate](https://github.com/segraef/Template/generate) a new repository with the same directory structure and files as an existing repository. More details can be found [here][CreateFromTemplate].
+Changing settings needs the [GitHub CLI](https://cli.github.com), signed in as a repository administrator. After setup, `main` accepts only pull requests that pass their checks. Some settings do not work on private repositories without a paid plan; the script lists any that failed and can be run again.
 
-## Reporting Issues and Feedback
+Not using Azure DevOps? Delete `.azuredevops/` and `.pipelines/`.
 
-### Issues and Bugs
+<!-- template:end -->
+## Develop
 
-If you find any bugs, please file an issue in the [GitHub Issues][GitHubIssues] page. Please fill out the provided template with the appropriate information.
+You need Go, at least the version in [`go.mod`](go.mod), and Python 3.12 or later.
 
-If you are taking the time to mention a problem, even a seemingly minor one, it is greatly appreciated, and a totally valid contribution to this project. **Thank you!**
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+make tools   # install the pinned linters
+make check   # run everything CI runs on your code
+```
 
-## Feedback
+`make fmt` formats the code. `make help` lists the other commands. On Windows, use `python scripts/dev.py` in place of `make`.
 
-If there is a feature you would like to see in here, please file an issue or feature request in the [GitHub Issues][GitHubIssues] page to provide direct feedback.
+## Pipelines
 
-## Contribution
+| Workflow | When | What |
+| --- | --- | --- |
+| [CI](.github/workflows/ci.yml) | Pull requests, `main` | Lints, builds and tests the Go and Python code, and lints workflows and docs |
+| [PR Title Validation](.github/workflows/pr-title-validation.yml) | Pull requests | Checks that the title can be used in the changelog |
+| [Dependency Review](.github/workflows/dependency-review.yml) | Pull requests | Blocks new dependencies with known vulnerabilities |
+| [Security](.github/workflows/security.yml) | Pull requests, `main`, weekly | Runs `govulncheck` and CodeQL |
+| [release-please](.github/workflows/release-please.yml) | `main` | Keeps a release pull request open, and tags the release when it merges |
+| [Release binaries](.github/workflows/release.yml) | After a release | Builds and attaches binaries if there is a `.goreleaser.yaml` |
+| [Stale issues](.github/workflows/stale.yml) | Daily | Closes issues after 37 days without activity |
 
-If you would like to become an active contributor to this repository or project, please follow the instructions provided in [`CONTRIBUTING.md`][Contributing].
+Pull requests run only the CI jobs that their changes can affect. [`.pipelines/`](.pipelines) runs the same checks in Azure DevOps.
 
-## Learn More
+## Contribute
 
-* [GitHub Documentation][GitHubDocs]
-* [Azure DevOps Documentation][AzureDevOpsDocs]
-* [Microsoft Azure Documentation][MicrosoftAzureDocs]
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in [SECURITY.md](SECURITY.md).
 
-<!-- References -->
+## License
 
-<!-- Local -->
-[ProjectSetup]: <https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions>
-[CreateFromTemplate]: <https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/creating-a-repository-on-github/creating-a-repository-from-a-template>
-[GitHubDocs]: <https://docs.github.com/>
-[AzureDevOpsDocs]: <https://docs.microsoft.com/en-us/azure/devops/?view=azure-devops>
-[GitHubIssues]: <https://github.com/segraef/Template/issues>
-[Contributing]: CONTRIBUTING.md
-
-<!-- External -->
-[Az]: <https://img.shields.io/powershellgallery/v/Az.svg?style=flat-square&label=Az>
-[AzGallery]: <https://www.powershellgallery.com/packages/Az/>
-[PowerShellCore]: <https://github.com/PowerShell/PowerShell/releases/latest>
-
-<!-- Docs -->
-[MicrosoftAzureDocs]: <https://docs.microsoft.com/en-us/azure/>
-[PowerShellDocs]: <https://docs.microsoft.com/en-us/powershell/>
+[MIT](LICENSE)

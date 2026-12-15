@@ -7,6 +7,7 @@ assignees: ''
 ---
 
 <!-- Please search existing issues to avoid creating duplicates. -->
+<!-- For security problems, follow SECURITY.md instead of opening an issue. -->
 
 ## Description
 
@@ -16,10 +17,10 @@ Provide a clear and concise description of the bug. Include any relevant informa
 
 Please provide a step-by-step list of actions to reproduce the bug:
 
-1. 
-2. 
-3. 
-4. 
+1.
+2.
+3.
+4.
 
 ### Expected Behavior
 
@@ -33,6 +34,7 @@ Describe what actually happened.
 
 - **OS**: [e.g., Windows, macOS, Linux]
 - **Browser**: [if applicable, include browser name and version]
+- **Go or Python Version**: [if applicable]
 - **Terraform Version**: [if applicable]
 - **Provider Version**: [if applicable]
 - **Other dependencies**: [e.g., specific libraries, versions, etc.]

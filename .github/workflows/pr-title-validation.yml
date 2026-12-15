@@ -4,51 +4,32 @@ on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate-pr-title:
     name: '✅ Validate PR Title'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-
       - name: Harden Runner
-        uses: step-security/harden-runner@5ef0c079ce82195b2a36a210272d6b661572d83e # v2.14.2
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
-      - name: Check PR Title
-        run: |
-          PR_TITLE="${{ github.event.pull_request.title }}"
-          PATTERN="^(([Ff]eat|[Ff]ix|[Dd]ocs|[Ss]tyle|[Rr]efactor|[Tt]est|[Cc]hore|[Bb]uild|[Cc]i|[Pp]erf)(\(.+\))?: .+|dependabot.*)$"
-          
-          if ! echo "$PR_TITLE" | grep -qE "$PATTERN"; then
-            echo "❌ ERROR: Invalid PR title format"
-            echo ""
-            echo "Got PR title: $PR_TITLE"
-            echo ""
-            echo "PR titles must:"
-            echo "1. Start with one of these prefixes (case-insensitive first letter):"
-            echo "   - feat     / Feat     (for new features)"
-            echo "   - fix      / Fix      (for bug fixes)"
-            echo "   - docs     / Docs     (for documentation)"
-            echo "   - style    / Style    (for formatting)"
-            echo "   - refactor / Refactor (for code restructuring)"
-            echo "   - test     / Test     (for adding tests)"
-            echo "   - chore    / Chore    (for maintenance)"
-            echo "   - build    / Build    (for build system)"
-            echo "   - ci       / CI       (for CI/CD)"
-            echo "   - perf     / Perf     (for performance)"
-            echo ""
-            echo "2. Optionally include a scope in parentheses after the type"
-            echo ""
-            echo "3. Include a description after a colon and space"
-            echo ""
-            echo "Examples:"
-            echo "✅ feat: add new resource"
-            echo "✅ feat(api): add new endpoint"
-            echo "✅ fix: resolve connection timeout"
-            echo "✅ fix(database): fix query performance"
-            echo "✅ dependabot: bump lodash from 4.17.20 to 4.17.21"
-            exit 1
-          fi
-          
-          echo "✅ PR title '$PR_TITLE' follows the conventional commit format and is compatible with the release-please"
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The title is untrusted input. Pass it through the environment, never
+      # through a ${{ }} expression inside the script.
+      - name: Check PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python3 scripts/check_pr_title.py

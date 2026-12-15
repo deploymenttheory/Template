@@ -34,6 +34,7 @@ go.work.sum
 /cover/
 coverage.*
 *.sarif
+/super-linter-output/
 
 # Python
 .venv/

@@ -1,17 +1,36 @@
-# Contribution
+# Contributing
 
-Thanks for considering contributing to this project! We are really glad you are reading this, because we need volunteer developers to help this project come to fruition.
+Thank you for helping. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
-Please note we have a code of conduct, please follow it in all your interactions with the project.
+## Report a problem or suggest a change
 
-## Issues
+Open an [issue](https://github.com/deploymenttheory/Template/issues) using one of the forms. Do not report security problems there; see [SECURITY.md](SECURITY.md).
 
-If you find any bugs, please file an issue in the [GitHub issues][GitHubIssues] page. Please fill out the provided template with the appropriate information.
+Issues close after 37 days without activity. Issues labelled `pinned` or `security`, and those with an assignee or milestone, stay open.
 
-If you are taking the time to mention a problem, even a seemingly minor one, it is greatly appreciated, and a totally valid contribution to this project. Thank you!
+## Open a pull request
 
-<!-- References -->
+1. Set up your environment as described in the [README](README.md#develop).
+2. Make the change, with tests.
+3. Run `make fmt check`.
+4. Open a pull request with a title in the format below.
 
-<!-- Local -->
-[GitHubIssues]: <https://github.com/segraef/Template/issues>
-[Contributing]: CONTRIBUTING.md
+`CI passed` must be green before you can merge. The Go linter fails a pull request only for issues that it adds.
+
+## Pull request titles
+
+Pull requests are squash-merged, and the title becomes the commit message. release-please reads it to choose the next version and write the changelog, so titles follow [Conventional Commits](https://www.conventionalcommits.org):
+
+```text
+type(optional scope): description
+```
+
+| Title | Release after 1.0 | Release before 1.0 |
+| --- | --- | --- |
+| `fix: correct query timeout` | Patch | Patch |
+| `feat(api): add new endpoint` | Minor | Minor |
+| `feat(api)!: remove old endpoint` | Major | Minor |
+
+The other types are `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` and `revert`.
+
+Do not edit `CHANGELOG.md` or create tags by hand. To release, merge the pull request that release-please keeps open.

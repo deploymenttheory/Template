@@ -12,12 +12,12 @@ Describe this project in a sentence or two.
 2. Create a branch, then preview the setup:
 
    ```bash
-   git switch -c chore/set-up-repository
+   git switch -c build/set-up-repository
    python3 scripts/bootstrap.py --kind library --package mypackage
    ```
 
 3. If the preview looks right, run it again with `--apply`. This edits the files and changes the GitHub settings.
-4. Run `make tools check`, commit, and open a pull request titled `chore: set up repository`.
+4. Run `make tools check`, commit, and open a pull request titled `build: set up repository`, which does not trigger a release.
 
 Use `--kind cli` for a program. It keeps `cmd/` and the GoReleaser configuration, so every release gets binaries. Use `--kind library` for a module that other code imports.
 

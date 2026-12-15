@@ -30,7 +30,10 @@ type(optional scope): description
 | `fix: correct query timeout` | Patch | Patch |
 | `feat(api): add new endpoint` | Minor | Minor |
 | `feat(api)!: remove old endpoint` | Major | Minor |
+| `refactor: simplify retry logic` | Patch | Patch |
+| `chore(deps): update modules` | Patch | Patch |
+| `docs: explain authentication` | None | None |
 
-The other types are `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` and `revert`.
+`perf` and `revert` also release a patch. `style`, `test`, `build` and `ci` do not trigger a release.
 
 Do not edit `CHANGELOG.md` or create tags by hand. To release, merge the pull request that release-please keeps open.
